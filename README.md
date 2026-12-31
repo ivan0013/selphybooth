@@ -82,3 +82,11 @@ El checklist operativo del proyecto está en [`AGENTS.md`](AGENTS.md). Si las va
 - Database operations must stay server-side; authenticated access is **not** included by default. Add Neon Auth and authorization/RLS policies before storing personal data.
 - `GET /api/health` intentionally does not reveal database configuration.
 - Vercel Hobby is intended for personal, noncommercial use. Verify free-tier quotas before deployment.
+
+## Estado y validación del MVP
+
+- Build de producción, TypeScript y pruebas automatizadas (27 plantillas, ambos formatos y orientaciones, geometría, perfiles de calibración y metadatos de exportación): verificados localmente.
+- Prueba de navegador Chromium a 1440 × 940 y 390 × 844: carga de imágenes sintéticas, selección de plantilla y hueco, giro, zoom, cambio de orientación y persistencia de calibración, descarga de JPG/PNG y carta de prueba, preparación del diálogo de impresión; sin errores de ejecución ni peticiones de terceros con observabilidad sin configurar. No hay fotos de Iván en el repositorio.
+- Revisión visual: papel siempre visible en escritorio con paneles desplazables; importación inmediata y controles apilados en móvil. Comprobada la navegación y los estados vacíos mediante navegador; todavía no se ha hecho una auditoría de accesibilidad exhaustiva. El detector Impeccable identifica los dos `img` de vista previa e impresión sin `src` al arrancar: se ocultan hasta que el navegador genera una imagen y no son recursos rotos.
+- Impeccable instalado para Codex y GitHub Copilot; hooks de aprobación local no activados. Revisión avanzada y calibración con una impresora física pendientes.
+- Antes de publicar: configurar el proyecto **compartido** de PostHog y validar un error no sensible en preview, verificar Vercel y completar el checklist de `AGENTS.md`. El catálogo permanece en `building`, sin URL pública hasta completar esas comprobaciones.
