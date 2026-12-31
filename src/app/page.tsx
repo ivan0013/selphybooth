@@ -15,12 +15,12 @@ const editorMarkup = `
       <input aria-label="Seleccionar fotografías" id="fileInput" type="file" accept="image/*,.heic,.heif" multiple class="sr-only">
       <button class="drop" id="upload" style="width:100%;font-weight:400"><span class="upload-icon" aria-hidden="true">+</span><strong>Añadir fotos</strong><span class="muted">o arrastra aquí tus imágenes</span></button>
       <div id="emptyPhotos" class="empty-msg">Tus imágenes aparecerán aquí.</div>
-      <div id="photoList" class="photo-list" aria-label="Fotografías importadas"></div>
+      <div id="photoList" class="photo-list" role="group" aria-label="Fotografías importadas"></div>
       <div class="small-actions"><button class="tiny" id="fillBtn" title="Repartir las fotos por orden (repite si faltan)">Rellenar</button><button class="tiny" id="shuffleBtn" title="Repartir en orden aleatorio (repite si faltan)">Mezclar</button><button class="tiny quiet danger" id="clearBtn">Vaciar</button></div>
     </section>
     <section class="section">
       <div class="section-title">Composición <span class="muted" id="presetCount"></span></div>
-      <div class="layout-filters" aria-label="Filtrar plantillas"><button data-filter="all" class="active">Todas</button><button data-filter="grid">Cuadrículas</button><button data-filter="mixed">Mixtas</button></div>
+      <div class="layout-filters" role="group" aria-label="Filtrar plantillas"><button data-filter="all" class="active">Todas</button><button data-filter="grid">Cuadrículas</button><button data-filter="mixed">Mixtas</button></div>
       <div class="layout-grid" id="layouts"></div>
       <p class="preset-help">V = vertical · H = horizontal. Las plantillas mixtas ajustan la orientación automáticamente.</p>
       <div class="custom-grid" id="customControls" hidden>
@@ -53,7 +53,7 @@ const editorMarkup = `
       <div class="range-row"><label class="range-label" for="compY">Compensar arriba/abajo <output id="compYVal">0 mm</output></label><input id="compY" type="range" min="0" max="8" step=".5" value="0"><p class="muted" style="font-size:12px;margin:6px 0 0">Milímetros por lado. Si tu impresora recorta, aumenta solo el eje afectado. Se guarda un ajuste por formato y orientación.</p></div><div class="button-row"><button id="calibrationCard">Descargar carta de prueba</button><button id="resetCalibration">Restablecer</button></div></details>
       <div class="range-row"><label class="range-label" for="margin">Margen exterior <output id="marginVal">2 mm</output></label><input id="margin" type="range" min="0" max="10" step=".5" value="2"></div>
       <div class="range-row"><label class="range-label" for="gap">Separación <output id="gapVal">2 mm</output></label><input id="gap" type="range" min="0" max="10" step=".5" value="2"></div>
-      <div class="color-row"><span>Fondo</span><div class="color-palette"><button class="swatch active" data-color="#ffffff" aria-label="Fondo blanco" title="Blanco" style="background:#fff"></button><button class="swatch" data-color="#141414" aria-label="Fondo negro" title="Negro" style="background:#141414"></button><button class="swatch" data-color="#eae1d2" aria-label="Fondo crema" title="Crema" style="background:#eae1d2"></button><input type="color" class="custom-color" id="background" value="#ffffff" title="Color personalizado" aria-label="Color de fondo personalizado"></div></div>
+      <div class="color-row"><span>Fondo</span><div class="color-palette" role="group" aria-label="Color de fondo"><button class="swatch active" aria-pressed="true" data-color="#ffffff" aria-label="Fondo blanco" title="Blanco" style="background:#fff"></button><button class="swatch" aria-pressed="false" data-color="#141414" aria-label="Fondo negro" title="Negro" style="background:#141414"></button><button class="swatch" aria-pressed="false" data-color="#eae1d2" aria-label="Fondo crema" title="Crema" style="background:#eae1d2"></button><input type="color" class="custom-color" id="background" value="#ffffff" title="Color personalizado" aria-label="Color de fondo personalizado"></div></div>
     </section>
     <section class="section">
       <div class="section-title">Ajustar fotografía <span class="muted" id="slotNumber">1 / 4</span></div>
