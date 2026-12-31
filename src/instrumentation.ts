@@ -11,8 +11,10 @@ export const onRequestError: Instrumentation.onRequestError = async (error, requ
   try {
     const { PostHog } = await import('posthog-node');
     const client = new PostHog(token, { host, flushAt: 1, flushInterval: 0 });
-    client.captureException(error, 'selphybooth-server', {
+    // Await delivery before the serverless request can terminate.
+    await client.captureExceptionImmediate(error, 'selphybooth-server', {
       mvp_slug: 'selphybooth',
+      $process_person_profile: false,
       route: context.routePath,
       route_type: context.routeType,
       request_method: request.method,
